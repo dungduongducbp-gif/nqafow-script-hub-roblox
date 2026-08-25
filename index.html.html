@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Script Hub</title>
+    <!-- Tailwind CSS để thiết kế giao diện nhanh và đẹp -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome cho icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+        .glow-effect:hover {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- HEADER / NAVBAR -->
+    <header class="bg-slate-900/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-blue-600 p-2.5 rounded-xl text-white shadow-lg shadow-blue-500/30">
+                    <i class="fa-solid fa-code text-xl"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-wider bg-gradient-to-r from-blue-400 to-indigo-500 bg-clip-text text-transparent">
+                    ROBLOX SCRIPT HUB
+                </span>
+            </div>
+            <div class="flex items-center space-x-2 text-sm text-slate-400">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Status: Online</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full">
+        
+        <!-- Banner chào mừng -->
+        <div class="bg-gradient-to-r from-blue-900/40 to-indigo-900/40 border border-blue-500/20 rounded-2xl p-6 md:p-8 mb-8 backdrop-blur-sm">
+            <h1 class="text-2xl md:text-4xl font-extrabold mb-3">Kho Lưu Trữ Script Roblox 🚀</h1>
+            <p class="text-slate-400 text-sm md:text-base max-w-2xl">
+                Nơi tổng hợp các đoạn Lua script tối ưu, mượt mà dành cho game Roblox. Nhấn nút copy để sử dụng ngay vào executor của bạn!
+            </p>
+        </div>
+
+        <!-- Thanh tìm kiếm -->
+        <div class="mb-8">
+            <div class="relative max-w-md">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-slate-400">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </span>
+                <input type="text" id="searchInput" placeholder="Tìm kiếm tên game hoặc script..." 
+                    class="w-full bg-slate-900 border border-slate-800 rounded-xl py-3 pl-11 pr-4 text-sm focus:outline-none focus:border-blue-500 transition">
+            </div>
+        </div>
+
+        <!-- Danh sách Script (Grid) -->
+        <div id="scriptGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Script Card 1 -->
+            <div class="script-card bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between glow-effect transition duration-300" data-title="blox fruits auto farm">
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="bg-blue-500/10 text-blue-400 text-xs font-semibold px-3 py-1 rounded-full border border-blue-500/20">Blox Fruits</span>
+                        <span class="text-xs text-slate-500">Cập nhật: Mới nhất</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-slate-100">Auto Farm Level & Boss</h3>
+                    <p class="text-xs text-slate-400 mb-4">Script hỗ trợ cày cấp độ tự động, săn Boss nhanh chóng và chống ban tốt.</p>
+                    
+                    <!-- Khung chứa Code -->
+                    <div class="relative bg-slate-950 rounded-xl p-3 border border-slate-800/80 mb-4">
+                        <pre class="text-xs text-blue-300 overflow-x-auto whitespace-pre-wrap font-mono"><code>loadstring(game:HttpGet("https://raw.githubusercontent.com/example/script1.lua"))()</code></pre>
+                    </div>
+                </div>
+                
+                <button onclick="copyScript(this)" data-code='loadstring(game:HttpGet("https://raw.githubusercontent.com/example/script1.lua"))()' 
+                    class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center space-x-2 transition shadow-lg shadow-blue-600/20">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copy Script</span>
+                </button>
+            </div>
+
+            <!-- Script Card 2 -->
+            <div class="script-card bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between glow-effect transition duration-300" data-title="ninja legends">
+                <div>
+                    <div class="flex justify-between items-start mb-3">
+                        <span class="bg-indigo-500/10 text-indigo-400 text-xs font-semibold px-3 py-1 rounded-full border border-indigo-500/20">Ninja Legends</span>
+                        <span class="text-xs text-slate-500">Cập nhật: Gần đây</span>
+                    </div>
+                    <h3 class="text-lg font-bold mb-2 text-slate-100">Auto Swing & Sell</h3>
+                    <p class="text-xs text-slate-400 mb-4">Tự động vung kiếm tăng sức mạnh và tự động bán ngọc liên tục không giới hạn.</p>
+                    
+                    <!-- Khung chứa Code -->
+                    <div class="relative bg-slate-950 rounded-xl p-3 border border-slate-800/80 mb-4">
+                        <pre class="text-xs text-blue-300 overflow-x-auto whitespace-pre-wrap font-mono"><code>loadstring(game:HttpGet("https://raw.githubusercontent.com/example/script2.lua"))()</code></pre>
+                    </div>
+                </div>
+                
+                <button onclick="copyScript(this)" data-code='loadstring(game:HttpGet("https://raw.githubusercontent.com/example/script2.lua"))()' 
+                    class="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-2.5 px-4 rounded-xl text-sm flex items-center justify-center space-x-2 transition shadow-lg shadow-blue-600/20">
+                    <i class="fa-regular fa-copy"></i>
+                    <span>Copy Script</span>
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-900 border-t border-slate-800 mt-12 py-6 text-center text-xs text-slate-500">
+        <p>Designed with ❤️ for Roblox Scripters. Powered by Tailwind CSS.</p>
+    </footer>
+
+    <!-- JAVASCRIPT XỬ LÝ TÍNH NĂNG -->
+    <script>
+        // Tính năng Copy Script vào Clipboard
+        function copyScript(button) {
+            const code = button.getAttribute('data-code');
+            navigator.clipboard.writeText(code).then(() => {
+                const originalHTML = button.innerHTML;
+                button.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> <span class="text-emerald-400">Đã Copy!</span>`;
+                button.classList.remove('bg-blue-600', 'hover:bg-blue-500');
+                button.classList.add('bg-emerald-600/20', 'border', 'border-emerald-500/30');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalHTML;
+                    button.classList.remove('bg-emerald-600/20', 'border', 'border-emerald-500/30');
+                    button.classList.add('bg-blue-600', 'hover:bg-blue-500');
+                }, 2000);
+            });
+        }
+
+        // Tính năng tìm kiếm nhanh
+        const searchInput = document.getElementById('searchInput');
+        const scriptCards = document.querySelectorAll('.script-card');
+
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            scriptCards.forEach(card => {
+                const title = card.getAttribute('data-title');
+                if (title.includes(term)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
